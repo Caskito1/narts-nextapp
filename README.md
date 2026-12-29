@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# NARTS Foundation — Sitio web
 
-## Getting Started
+Sitio web bilingüe (ES/EN) de **NARTS Foundation**, fundación cultural dedicada al arte, la cultura y la comunidad: landing institucional con proyectos, equipo, galería, prensa, socios y contacto.
 
-First, run the development server:
+> Trabajo freelance para cliente externo (desarrollo del sitio). Repo de portfolio; no incluye credenciales ni variables de entorno.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Funcionalidades
+
+- Interfaz bilingüe español/inglés con selector de idioma (inglés por defecto).
+- Landing con video de portada y secciones: Quiénes somos (misión y objetivos), Equipo, Proyectos, Galería, Prensa, Socios y Contacto.
+- Contenido de las secciones centralizado en `src/language/es.json` y `src/language/en.json`.
+- Formulario de contacto con reCAPTCHA y envío de correo vía Resend (`/api/contact`).
+- Página de mantenimiento (`/mantenimiento`) controlada por `NEXT_PUBLIC_MAINTENANCE_MODE`.
+- Metadata y Open Graph del sitio oficial.
+
+## Stack
+
+- Next.js 15 (App Router) + React 19
+- Tailwind CSS 4, Framer Motion, Headless UI, Swiper, lucide-react
+- Resend + reCAPTCHA
+- Vercel
+
+## Estructura
+
+```
+src/
+├── app/
+│   ├── page.js            portada y metadata
+│   ├── mantenimiento/     página de mantenimiento
+│   ├── api/contact/       envío de contacto (Resend + reCAPTCHA)
+│   └── components/        secciones, navbar, footer y formulario
+├── context/               contexto de idioma
+└── language/              textos ES/EN
+public/                    imágenes, videos y logos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Puesta en marcha
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Requisitos: Node.js y npm.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Abrir `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+### Variables de entorno
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Crear `.env.local` (no se versiona) con los nombres:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```dotenv
+NEXT_PUBLIC_RECAPTCHA_SITE_KEY=
+RECAPTCHA_SECRET_KEY=
+RESEND_API_KEY=
+EMAIL_TO=
+NEXT_PUBLIC_MAINTENANCE_MODE=
+```
 
-## Deploy on Vercel
+## Demo
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Sitio oficial](https://www.nartsfoundation.org/)
